@@ -1,5 +1,5 @@
 /**
- * Artee Cookie Palette - Gallery Carousel Script
+ * Sweet Petite Bakes - Gallery Carousel Script
  */
 
 document.addEventListener('DOMContentLoaded', () => {
