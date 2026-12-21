@@ -1,74 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
+    <!-- About is temporarily paused. Remove the redirect, noindex, and body hidden attribute to restore. -->
+    <meta http-equiv="refresh" content="0; url=index.html">
+    <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | Sweet Petite Bakes</title>
-    <meta name="description"
-        content="Discover the artist behind Sweet Petite Bakes. Learn about our passion for creating hand-crafted, bespoke cookies that turn your special moments into edible art.">
-
-    <!-- Google Fonts: Fredoka (Headings) and Nunito (Body) -->
+    <meta name="description" content="Meet Tione, the baker and artist behind Sweet Petite Bakes and custom hand-decorated cookies in Metro Atlanta.">
+    <meta name="theme-color" content="#faead2">
+    <title>Meet Your Baker | Sweet Petite Bakes</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700&family=Emilys+Candy&display=swap"
-        rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
-
-<body>
-
-    <!-- Header & Navigation -->
-    <header>
-        <a href="index.html" class="logo-container">
-            <span class="logo-text">Sweet Petite Bakes</span>
-            <span class="logo-subtitle">holidays, birthdays, and more</span>
-        </a>
-        <button class="mobile-menu-btn" aria-label="Toggle navigation">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-        </button>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
+<body hidden>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <a href="index.html" class="brand" aria-label="Sweet Petite Bakes home"><span class="brand-name">Sweet Petite</span><span class="brand-subtitle">Bakes</span></a>
+        <button class="mobile-menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button>
+        <nav id="site-navigation" aria-label="Main navigation"><ul><li><a href="index.html">Home</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="faq.html">FAQ & Ordering</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+        <a class="button header-order" href="https://docs.google.com/forms/d/e/1FAIpQLSf2Dbl1PKljBp8bYMZiiPUAMrrWLB_K35zVQ5dVnZHX6whNvg/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Order Cookies<span class="sr-only"> (opens in a new tab)</span></a>
     </header>
-
-    <main>
-
-        <!-- About Content Section -->
-        <section class="about-page-content">
-            <div class="container about-grid">
-                <div class="about-image-large">
-                    <img src="assets/tione.png" alt="The baker at work" class="baker-sketch">
-                </div>
-                <div class="about-text-block">
-                    <h2>Meet Your Baker</h2>
-                    <p>Hi, I’m Tione, the baker and artist behind Sweet Petite Bakes. With over eight years of
-                        experience, I create custom sugar cookies that are baked from quality ingredients and decorated
-                        as edible art. My background in painting influences my decorating style and attention to the
-                        little details.</p>
-                    <p>
-                        I specialize in custom designs for birthdays, holidays, and special moments. Submit an inquiry
-                        for your next event. Thank you for supporting my small business.
-                    </p>
-                    <a href="contact.html" class="btn btn-secondary">Get in Touch</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2025 Sweet Petite Bakes. All rights reserved.</p>
+    <main id="main">
+    <section class="page-banner"><div class="mint-panel page-title"><p class="eyebrow">The hands behind the sweetness</p><h1>Meet your baker</h1><p>A love for art, a passion for baking, and a little attention to every detail.</p></div></section>
+    <section class="about-layout section-wrap"><div class="portrait-frame"><img src="assets/tione.png" alt="Tione, the baker behind Sweet Petite Bakes" width="450" height="520"></div><div class="about-copy"><p class="eyebrow">Hello, I’m Tione</p><h2>Baked with love.<br>Decorated with care.</h2><p>I’m the baker and artist behind Sweet Petite Bakes. With over eight years of experience, I create custom sugar cookies that are baked from quality ingredients and decorated as edible art. My background in painting influences my decorating style and attention to the little details.</p><p>I specialize in custom designs for birthdays, holidays, and special moments. Submit an inquiry for your next event. Thank you for supporting my small business.</p><a class="button" href="contact.html">Get in Touch</a></div></section>
+</main>
+    <footer class="site-footer">
+        <div class="footer-main">
+            <a href="index.html" class="brand footer-brand" aria-label="Sweet Petite Bakes home"><span class="brand-name">Sweet Petite</span><span class="brand-subtitle">Bakes</span></a>
+            <div class="footer-center"><nav aria-label="Footer navigation"><ul><li><a href="index.html">Home</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="faq.html">FAQ & Ordering</a></li><li><a href="contact.html">Contact</a></li></ul></nav><a class="footer-email" href="mailto:sweetpetitebakes@gmail.com">Say hello <span aria-hidden="true">↗</span></a><p>Hand-decorated with love in Metro Atlanta</p></div>
+            <div class="footer-note"><img src="assets/baker-illustration.png" alt="" width="80" height="96" loading="lazy"><p>Custom cookies<br>for every occasion<span aria-hidden="true">— ♡ —</span></p></div>
+        </div>
+        <p class="copyright">&copy; 2026 Sweet Petite Bakes. All rights reserved.</p>
     </footer>
-
-    <script src="script.js"></script>
 </body>
-
 </html>

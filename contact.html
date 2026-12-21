@@ -1,66 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Have a cookie idea or a question? Contact Sweet Petite Bakes or request a custom cookie order for your next celebration.">
+    <meta name="theme-color" content="#faead2">
     <title>Contact | Sweet Petite Bakes</title>
-
-    <!-- Google Fonts: Fredoka (Headings) and Nunito (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700&family=Emilys+Candy&display=swap"
-        rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
-
 <body>
-
-    <!-- Header & Navigation -->
-    <header>
-        <a href="index.html" class="logo-container">
-            <span class="logo-text">Sweet Petite Bakes</span>
-            <span class="logo-subtitle">holidays, birthdays, and more</span>
-        </a>
-        <button class="mobile-menu-btn" aria-label="Toggle navigation">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-        </button>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="contact.html" class="active">Contact</a></li>
-            </ul>
-        </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <a href="index.html" class="brand" aria-label="Sweet Petite Bakes home"><span class="brand-name">Sweet Petite</span><span class="brand-subtitle">Bakes</span></a>
+        <button class="mobile-menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button>
+        <nav id="site-navigation" aria-label="Main navigation"><ul><li><a href="index.html">Home</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="faq.html">FAQ & Ordering</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul></nav>
+        <a class="button header-order" href="https://docs.google.com/forms/d/e/1FAIpQLSf2Dbl1PKljBp8bYMZiiPUAMrrWLB_K35zVQ5dVnZHX6whNvg/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Order Cookies<span class="sr-only"> (opens in a new tab)</span></a>
     </header>
-
-    <main>
-        <!-- Contact Section -->
-        <section id="contact" class="contact">
-            <h2>Let's Bake Something Special!</h2>
-
-            <div class="contact-container">
-                <p>Have an idea for a custom order? I'd love to hear it!</p>
-                <p>Please allow 24 hours for a response. Currently accepting orders!</p>
-
-                <div class="social-links">
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSf2Dbl1PKljBp8bYMZiiPUAMrrWLB_K35zVQ5dVnZHX6whNvg/viewform?usp=dialog"
-                        class="btn-form" target="_blank">Order Request Form</a>
-                    <a href="mailto:arteecookies02@gmail.com" class="btn-email">Email Me</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2025 Sweet Petite Bakes. All rights reserved.</p>
+    <main id="main">
+    <section class="page-banner"><div class="mint-panel page-title"><h1>Let’s bake something special</h1></div></section>
+    <section class="contact-layout section-wrap" aria-label="Get in touch">
+        <div class="contact-intro"><p class="eyebrow">Made just for your occasion</p><h2>Share your idea.<br><em>We’ll bring it to life.</em></h2><p>From a first birthday to a wedding day, let’s turn your ideas into hand-decorated cookies made with care.</p><div class="contact-details"><p><span>Serving</span>Metro Atlanta · Pickup &amp; delivery</p><p><span>Response time</span>Please allow 24 hours for a response.</p></div></div>
+        <div class="mint-panel contact-card"><span class="availability"><span aria-hidden="true"></span>Currently accepting orders</span><h2>Something sweet<br>is on the way</h2><p>Share your event date, theme, and quantity in the order request form. Have inspiration photos? I’d love to see them.</p><a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSf2Dbl1PKljBp8bYMZiiPUAMrrWLB_K35zVQ5dVnZHX6whNvg/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Request Custom Cookies<span class="sr-only"> (opens in a new tab)</span></a><div class="contact-divider"><span>or say hello</span></div><a class="email-link" href="mailto:sweetpetitebakes@gmail.com">sweetpetitebakes@gmail.com <span aria-hidden="true">↗</span></a><p class="contact-help">A question before you order?<br><a class="text-link" href="faq.html">Explore the FAQs &amp; ordering details</a></p></div>
+    </section>
+</main>
+    <footer class="site-footer">
+        <div class="footer-main">
+            <a href="index.html" class="brand footer-brand" aria-label="Sweet Petite Bakes home"><span class="brand-name">Sweet Petite</span><span class="brand-subtitle">Bakes</span></a>
+            <div class="footer-center"><nav aria-label="Footer navigation"><ul><li><a href="index.html">Home</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="faq.html">FAQ & Ordering</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul></nav><a class="footer-email" href="mailto:sweetpetitebakes@gmail.com">Say hello <span aria-hidden="true">↗</span></a><p>Hand-decorated with love in Metro Atlanta</p></div>
+            <div class="footer-note"><img src="assets/baker-illustration.png" alt="" width="80" height="96" loading="lazy"><p>Custom cookies<br>for every occasion<span aria-hidden="true">— ♡ —</span></p></div>
+        </div>
+        <p class="copyright">&copy; 2026 Sweet Petite Bakes. All rights reserved.</p>
     </footer>
-
-    <script src="script.js"></script>
 </body>
-
 </html>

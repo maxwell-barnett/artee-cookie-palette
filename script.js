@@ -1,84 +1,46 @@
-/**
- * Sweet Petite Bakes - Gallery Carousel Script
- */
-
 document.addEventListener('DOMContentLoaded', () => {
-    const track = document.getElementById('carouselTrack');
-    if (track) {
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
-        const slides = Array.from(track.children);
+    const menuButton = document.querySelector('.mobile-menu-btn');
+    const navigation = document.getElementById('site-navigation');
 
-        let currentIndex = 0;
-        /**
-         * Updates the carousel position based on the current index
-         */
-        function updateCarousel() {
-            const slideWidth = slides[0].getBoundingClientRect().width;
-            track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
-        }
-
-        // Next Button Click
-        nextBtn.addEventListener('click', () => {
-            currentIndex++;
-            if (currentIndex >= slides.length) {
-                currentIndex = 0; // Loop back to start
-            }
-            updateCarousel();
-        });
-
-        // Previous Button Click
-        prevBtn.addEventListener('click', () => {
-            currentIndex--;
-            if (currentIndex < 0) {
-                currentIndex = slides.length - 1; // Loop to end
-            }
-            updateCarousel();
-        });
-
-        // Re-calculate on window resize to keep alignment perfect
-        window.addEventListener('resize', updateCarousel);
+    function setMenu(open) {
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        navigation.classList.toggle('active', open);
     }
 
-    // FAQ Accordion Logic
-    const accordionHeaders = document.querySelectorAll('.accordion-header');
-
-    accordionHeaders.forEach(header => {
-        header.addEventListener('click', () => {
-            const currentItem = header.parentElement;
-            const isActive = currentItem.classList.contains('active');
-
-            // Close all other items (optional, but cleaner)
-            document.querySelectorAll('.accordion-item').forEach(item => {
-                item.classList.remove('active');
-            });
-
-            // Toggle current item
-            if (!isActive) {
-                currentItem.classList.add('active');
+    if (menuButton && navigation) {
+        menuButton.addEventListener('click', () => {
+            setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+        });
+        navigation.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => setMenu(false));
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+                setMenu(false);
+                menuButton.focus();
             }
         });
-    });
-
-
-
-    // Mobile Navigation Logic
-    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-    const nav = document.querySelector('nav');
-
-    if (mobileMenuBtn) {
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenuBtn.classList.toggle('active');
-            nav.classList.toggle('active');
+        window.matchMedia('(min-width: 861px)').addEventListener('change', event => {
+            if (event.matches) setMenu(false);
         });
+    }
 
-        // Close menu when a link is clicked
-        const navLinks = document.querySelectorAll('nav a');
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenuBtn.classList.remove('active');
-                nav.classList.remove('active');
+    const dialog = document.querySelector('.photo-dialog');
+    if (dialog) {
+        const photo = dialog.querySelector('img');
+        document.querySelectorAll('[data-photo]').forEach(button => {
+            button.addEventListener('click', () => {
+                photo.src = button.dataset.photo;
+                photo.alt = button.querySelector('img').alt;
+                dialog.showModal();
             });
+        });
+        dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+            const bounds = dialog.getBoundingClientRect();
+            if (event.clientX < bounds.left || event.clientX > bounds.right ||
+                event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
         });
     }
 });
